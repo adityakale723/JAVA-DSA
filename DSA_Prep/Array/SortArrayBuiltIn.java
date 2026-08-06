@@ -1,11 +1,17 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
 package DSA_Prep.Array;
 
 public class SortArrayBuiltIn {
-    public static void main(String[] args) {
-        int[] arr = {84,-21,47,10,39,-25};
-            for (int i = 0; i<arr.length;i++){
-                System.err.print(arr[i]+" ");
-            }
-            System.out.println();
-    }
+   public SortArrayBuiltIn() {
+   }
+
+   public static void main(String[] var0) {
+      int[] var1 = new int[]{84, -21, 47, 10, 39, -25};
+
+      for(int var2 = 0; var2 < var1.length; ++var2) {
+         System.err.print(var1[var2] + " ");
+      }
+
+      System.out.println();
+   }
 }
