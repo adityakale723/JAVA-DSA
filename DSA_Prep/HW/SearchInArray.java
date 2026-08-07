@@ -27,6 +27,6 @@ public class SearchInArray {
             System.out.println("Number not found in the array.");
         }
 
-        
+      sc.close();  
     }
 }
