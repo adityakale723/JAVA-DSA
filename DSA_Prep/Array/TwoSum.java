@@ -1,38 +1,83 @@
 package DSA_Prep.Array;
 
-import java.util.Scanner;
+import java.util.Arrays;
+import java.util.HashMap;
+
+class Solution  {
+    public int[] twoSum(int[] nums, int target) {
+      
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+
+            if (map.containsKey(complement)) {
+                return new int[]{map.get(complement), i};
+            }
+
+            map.put(nums[i], i);
+        }
+
+        return new int[]{};
+    }
+}
+
+class TestCase{
+
+        int[] input;
+        
+         int [] expectedOutPut;
+ 
+         int target;
+
+    TestCase(int[]input,int target,int[]expectedOutPut){
+        this.target = target;
+        
+        this.input=input;
+        
+        this.expectedOutPut=expectedOutPut;
+
+    }
+
+}
 
 public class TwoSum {
+
     public static void main(String[] args) {
+         
+       TestCase test1 = new TestCase(
+    new int[]{2,7,11,15},
+    9,
+    new int[]{0, 1}
+     );
 
-        int[] arr = { 1, 3, 65, 4, 3, 7, 90, 54 };
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a target number:");
-        int target = sc.nextInt();
+     TestCase test2 = new TestCase(
+    new int[]{3,2,4},
+    6,
+    new int[]{1, 2}
+     );
 
-        boolean found = false;
-
-        for (int i = 0; i < arr.length; i++) {
-
-            for (int j = i + 1; j < arr.length; j++) {
-
-                if (arr[i] + arr[j] == target) {
-                    System.out.println("Inedxes: " + i + " " + j);
-                    System.out.println(arr[i] + "+" + arr[j] + "=" + target);
-                    found = true;
-                    break;
-                }
-
-            }
-            if (found == true) {
-                break;
-            }
-
+     TestCase test3 = new TestCase(
+    new int[]{3, 3},
+    6,
+    new int[]{0, 1}
+     );
+        
+        
+     TestCase [] testCases = new TestCase[]{test1,test2,test3};
+        
+        Solution solution = new Solution();
+        for(TestCase testCase:testCases){
+           int[] outPut= solution.twoSum(testCase.input, testCase.target);
+           if (Arrays.equals(outPut, testCase.expectedOutPut)) {
+                System.out.println("TestCase Pass");
+           }else{
+            System.out.println("TestCase Failed");
+           }
         }
-        if (found == false) {
-            System.out.println("target not found");
-        }
-        sc.close();
+      
+      
+       
     }
 
 }
