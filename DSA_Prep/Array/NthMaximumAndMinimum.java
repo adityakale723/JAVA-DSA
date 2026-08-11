@@ -36,30 +36,50 @@ class NthMinMaxSolution {
         }
         return set.toArray(new Integer[0])[nth - 1];
     }
+
+    public int nthNumber(int[] nums, int nth,int choice) {
+        
+        if (nth <= 0 || nth > nums.length) {
+            System.out.println("Nth is Invalid");
+            return -1;
+        }
+        // TreeSet<Integer> set = new TreeSet<>();
+        TreeSet<Integer> set =choice==2? new TreeSet<>(): new TreeSet<>(Comparator.reverseOrder());
+        
+            for (int num : nums) {
+            set.add(num);
+        }
+        
+        
+        return set.toArray(new Integer[0])[nth - 1];
+    }
+
 }
 
 class Test_case{
     int [] input;
-     int nth;
      
     
-
     Test_case(int[]input , int nth ){
         this.input = input;
-        this.nth = nth;
         
          
     }
 }
-public class NthMaximum {
+public class NthMaximumAndMinimum {
     public static void main(String[] args) {
+
        Scanner sc = new Scanner(System.in);
+
        System.out.print("Enter Nth Number: ");
+
        int nth= sc.nextInt();
+       
             System.out.println(
                     "Enter 1 for Nth Largest Number\n" +
                     "Enter 2 for Nth Smallest Number"
-            );        int choice = sc.nextInt();
+            );       
+             int choice = sc.nextInt();
 
         Test_case test1 = new Test_case(new int[]{3,2,1},nth);
         Test_case test2 = new Test_case(new int[]{1,2},nth);
@@ -70,6 +90,8 @@ public class NthMaximum {
         NthMinMaxSolution solution = new NthMinMaxSolution();
         
         for (Test_case testCase : testcases) {
+
+          System.out.println(solution.nthNumber(testCase.input,nth, choice));  
 
             switch (choice) {
                 case 1:

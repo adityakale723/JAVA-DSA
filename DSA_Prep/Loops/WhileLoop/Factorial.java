@@ -1,24 +1,21 @@
 package DSA_Prep.Loops.WhileLoop;
 
+import DSA_Prep.MyUtils.Number;
 import java.util.Scanner;
 
 //Calculate and print the factorial of a given number.
 public class Factorial {
     public static void main(String[] args) {
-         
+
+        Number myNumber = new Number();
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a Number: ");
         int n = sc.nextInt();
 
-        int num = 1;
-        int result = 1;
+        int result = myNumber.factorial(n);
 
-        while(num<=n){
-            result = num*result;
-            num++;
-        }
-
-System.out.println("Factorial of N is: "+ result);
-sc.close();;
+        System.out.println("Factorial of N is: " + result);
+        sc.close();
+        ;
     }
 }

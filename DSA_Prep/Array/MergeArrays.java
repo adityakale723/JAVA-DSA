@@ -7,8 +7,8 @@ public class MergeArrays {
 
     public static void main(String[] args) {
  
-    int arr1[] = {1,2,3,4,5,10};
-    int arr2[] = {5,7,9,11,14};
+    int arr1[] = {1};
+    int arr2[] = {5,7,9};
     ArrayList<Integer> finalArray = new ArrayList<>();
     
     int i =0;
