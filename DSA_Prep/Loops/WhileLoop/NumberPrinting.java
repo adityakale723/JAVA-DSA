@@ -4,13 +4,12 @@ package DSA_Prep.Loops.WhileLoop;
 public class NumberPrinting {
 
     public static void main(String[] args) {
-     int num= 1;
+        int num = 1;
 
-    while(num<=100){
-        System.out.println(num);
-        num++;
-    }
+        while (num <= 100) {
+            System.out.println(num);
+            num++;
+        }
     }
 
-   
 }
