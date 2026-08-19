@@ -6,10 +6,15 @@ public class NumberPrinting {
     public static void main(String[] args) {
         int num = 1;
 
-        while (num <= 100) {
-            System.out.println(num);
+        while (num <= 5) {
+            System.out.print("Before Increment: "+num+" ");
+            System.out.println();
             num++;
+            System.out.print("After Increment: "+num+" ");
+           
         }
+
+
     }
 
 }

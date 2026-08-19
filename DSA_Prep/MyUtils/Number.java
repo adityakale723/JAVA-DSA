@@ -28,4 +28,11 @@ public class Number {
         return result;
     }
 
+    public int reverse(int num){
+
+        
+        return num;
+    }
+
+
 }

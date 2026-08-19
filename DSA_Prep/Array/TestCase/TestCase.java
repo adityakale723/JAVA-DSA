@@ -2,15 +2,24 @@ package DSA_Prep.Array.TestCase;
 
 public class TestCase {
 
-   public int[] input;
-   public int[] expectedOutPut;
-   public int target;
+    public int[] input;
+    public int target;
+    public int[] expectedOutput;
 
-   public TestCase(int[] input, int target, int[] expectedOutPut) {
+    public int expectedCount;
+    public int[] expectedArray;
 
-        this.target = target;
+    // Two Sum
+    public TestCase(int[] input, int target, int[] expectedOutput) {
         this.input = input;
-        this.expectedOutPut = expectedOutPut;
+        this.target = target;
+        this.expectedOutput = expectedOutput;
     }
 
+    // Remove Duplicates
+    public TestCase(int[] input, int expectedCount, int[] expectedArray, boolean removeDuplicates) {
+        this.input = input;
+        this.expectedCount = expectedCount;
+        this.expectedArray = expectedArray;
+    }
 }
